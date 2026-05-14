@@ -337,15 +337,40 @@ Setup relative to `flowers-scaled-64px-depth4-001`:
 - Steps reduced from `5000` to `1500`.
 - Validation cadence reduced from every `100` steps to every `150` steps.
 
-Initial check:
+Completed and downloaded locally to `runs/flowers-deep8-64px-quick-001`.
 
-- Step 1 fixed validation MSE: `0.05359`.
-- Step 50 training MSE: `0.08090`.
-- Early tqdm ETA settled around the mid-teens in minutes after initial validation.
+Final metrics at step 1500:
 
-Follow-up:
+- Training MSE: `0.02048`
+- Fixed validation MSE: `0.02004`
+- Best fixed validation MSE: `0.02004` at step 1500
+- Validation unroll: `144`
+- Validation samples: `128`
 
-```bash
-modal app logs ap-YEGZZOdF0QNbjMLaf80khm --tail 120
-modal volume get nca-gen-runs flowers-deep8-64px-quick-001 runs --force
-```
+Final validation by alpha bin:
+
+- Alpha `0.059`: MSE `0.06420`
+- Alpha `0.185`: MSE `0.02641`
+- Alpha `0.311`: MSE `0.01512`
+- Alpha `0.437`: MSE `0.01099`
+- Alpha `0.563`: MSE `0.00942`
+- Alpha `0.689`: MSE `0.00714`
+- Alpha `0.815`: MSE `0.01006`
+- Alpha `0.941`: MSE `0.01698`
+
+Artifacts:
+
+- [Step 1500 comparison](runs/flowers-deep8-64px-quick-001/samples/comparison_001500.png)
+- [Step 1500 fixed validation](runs/flowers-deep8-64px-quick-001/samples/validation_001500.png)
+- [Step 1500 generated panel](runs/flowers-deep8-64px-quick-001/samples/generated_001500.png)
+- [Step 1500 generation GIF](runs/flowers-deep8-64px-quick-001/samples/generation_001500.gif)
+- [Loss plot](runs/flowers-deep8-64px-quick-001/samples/loss.png)
+- Checkpoint: `runs/flowers-deep8-64px-quick-001/checkpoints/latest.pt`
+
+Read: deeper is not obviously better here. It adds more high-frequency texture and green
+background structure to pure-noise generations, but not more coherent flower shapes. It also
+underperforms the depth-4 scaled run on fixed validation (`0.02004` vs depth-4 final
+`0.01345`, best `0.01190`). This suggests depth alone is not the next lever; the bigger gain
+likely needs objective/curriculum changes, e.g. masked/perceptual losses, explicit stability
+losses across longer rollouts, or a training path that more directly teaches pure-noise
+generation.
