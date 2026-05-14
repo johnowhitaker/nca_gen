@@ -111,7 +111,7 @@ The root [journal.md](journal.md) tracks experiment notes and links to selected 
 - `runs/flowers-poc-001`: first Oxford Flowers proof of concept.
 - `runs/flowers-inpaint-poc-001` through `003`: square-erasing/inpainting experiments.
 - `runs/flowers-inpaint-10min-001`: A10G run used by the viewer demo.
-- `flowers-scaled-64px-depth4-001`: larger H100 run still tracked in the journal while it finishes on Modal.
+- `runs/flowers-scaled-64px-depth4-001`: larger H100 run with 64 channels, 4-layer update MLP, and 192-step validation unroll.
 
 Current run artifacts are included in this initial repository snapshot so journal links work.
 New local run outputs are ignored by default unless intentionally added.

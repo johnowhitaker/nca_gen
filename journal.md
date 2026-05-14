@@ -129,17 +129,39 @@ Initial logged metrics at step 1:
 - Validation unroll: `192`
 - Validation samples: `128`
 
-Useful follow-up commands:
+Completed and downloaded locally to `runs/flowers-scaled-64px-depth4-001`.
 
-```bash
-modal app logs ap-9i18TDAyTRK2lF1AuYU4aW --tail 120
-modal volume get nca-gen-runs flowers-scaled-64px-depth4-001 runs --force
-```
+Final metrics at step 5000:
 
-Progress check shortly after launch:
+- Training MSE: `0.01139`
+- Fixed validation MSE: `0.01345`
+- Best fixed validation MSE: `0.01190` at step 3600
+- Validation unroll: `192`
+- Validation samples: `128`
 
-- Around step 250 after about 2.6 minutes of training logs.
-- Rough estimate: 45-60 minutes total including validation, sampling, and checkpoints.
+Final validation by alpha bin:
+
+- Alpha `0.059`: MSE `0.04671`
+- Alpha `0.185`: MSE `0.02069`
+- Alpha `0.311`: MSE `0.01122`
+- Alpha `0.437`: MSE `0.00754`
+- Alpha `0.563`: MSE `0.00580`
+- Alpha `0.689`: MSE `0.00331`
+- Alpha `0.815`: MSE `0.00412`
+- Alpha `0.941`: MSE `0.00819`
+
+Artifacts:
+
+- [Step 5000 comparison](runs/flowers-scaled-64px-depth4-001/samples/comparison_005000.png)
+- [Step 5000 fixed validation](runs/flowers-scaled-64px-depth4-001/samples/validation_005000.png)
+- [Step 5000 generation GIF](runs/flowers-scaled-64px-depth4-001/samples/generation_005000.gif)
+- [Loss plot](runs/flowers-scaled-64px-depth4-001/samples/loss.png)
+- Checkpoint: `runs/flowers-scaled-64px-depth4-001/checkpoints/latest.pt`
+
+Read: the larger model gets a stronger denoising/reconstruction signal than the small POC,
+especially when the input keeps moderate image signal. Pure-noise generation still collapses
+toward soft flower-colored priors rather than sharp samples, which is useful evidence that
+we need sharper losses, richer sampling/training curricula, or a better generative objective.
 
 ## 2026-05-14 - Square-Erase Inpainting Augmentation
 
