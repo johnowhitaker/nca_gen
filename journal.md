@@ -313,3 +313,39 @@ Artifacts:
 - [Step 5000 generation GIF](runs/flowers-inpaint-10min-001/samples/generation_005000.gif)
 - [Loss plot](runs/flowers-inpaint-10min-001/samples/loss.png)
 - Checkpoint: `runs/flowers-inpaint-10min-001/checkpoints/latest.pt`
+
+## 2026-05-14 - Deeper Quick 64px Run
+
+Submitted a shorter H100 run to test model depth rather than more training time.
+
+- App: https://modal.com/apps/johnowhitaker/main/ap-YEGZZOdF0QNbjMLaf80khm
+- Function call: https://modal.com/id/fc-01KRKTNGB2XAF16PF3Q0GQJFTA
+- Run name: `flowers-deep8-64px-quick-001`
+
+Command:
+
+```bash
+modal run --detach modal_app.py --background --gpu H100 --steps 1500 --image-size 64 --batch-size 24 --run-name flowers-deep8-64px-quick-001 --state-channels 64 --nca-hidden 256 --nca-depth 8 --unroll-min 48 --unroll-max 144 --sample-every 300 --checkpoint-every 300 --readout-mode dedicated --alpha-min 0.0 --alpha-max 0.6 --extra-args "--lr 8e-4 --log-every 25 --sample-items 8 --sample-recon-steps 144 --gif-steps 192 --gif-frames 20 --val-items 128 --val-split test --val-every 150 --val-unroll 144 --val-chunk-size 32 --val-alpha-bins 8"
+```
+
+Setup relative to `flowers-scaled-64px-depth4-001`:
+
+- Update MLP depth increased from `4` to `8`.
+- State channels and hidden width held at `64` and `256`.
+- Batch size reduced from `32` to `24`.
+- Unroll range reduced from `64-192` to `48-144`.
+- Steps reduced from `5000` to `1500`.
+- Validation cadence reduced from every `100` steps to every `150` steps.
+
+Initial check:
+
+- Step 1 fixed validation MSE: `0.05359`.
+- Step 50 training MSE: `0.08090`.
+- Early tqdm ETA settled around the mid-teens in minutes after initial validation.
+
+Follow-up:
+
+```bash
+modal app logs ap-YEGZZOdF0QNbjMLaf80khm --tail 120
+modal volume get nca-gen-runs flowers-deep8-64px-quick-001 runs --force
+```
