@@ -1,0 +1,27 @@
+[project]
+name = "nca-gen"
+version = "0.1.0"
+description = "Neural cellular automata image generation experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "datasets>=2.19",
+  "flask>=3.0",
+  "huggingface-hub>=0.23",
+  "imageio>=2.34",
+  "matplotlib>=3.8",
+  "modal>=1.4",
+  "pillow>=10.0",
+  "python-dotenv>=1.0",
+  "torch>=2.3",
+  "torchvision>=0.18",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+nca-train = "nca_gen.train:main"
+nca-eval = "nca_gen.eval:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

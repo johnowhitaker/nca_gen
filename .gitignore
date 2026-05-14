@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local experiment outputs can get large. The current small runs are force-added
+# for the initial research snapshot; new run outputs stay ignored by default.
+runs/
+data/
+checkpoints/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/

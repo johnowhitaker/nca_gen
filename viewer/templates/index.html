@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NCA Viewer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <section class="panel">
+          <h1>NCA Viewer</h1>
+          <label>
+            Checkpoint
+            <input id="checkpointPath" type="text" />
+          </label>
+          <button id="loadCheckpoint">Load</button>
+          <button id="randomImage">Random Image</button>
+          <div id="modelInfo" class="info"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Corrupt</h2>
+          <label>
+            Alpha <span id="alphaValue">0.50</span>
+            <input id="alpha" type="range" min="0" max="1" step="0.01" value="0.50" />
+          </label>
+          <button id="applyNoise">Apply Noise</button>
+          <label>
+            Erase size <span id="eraseSizeValue">10</span> px
+            <input id="eraseSize" type="range" min="1" max="32" step="1" value="10" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Run</h2>
+          <label>
+            Steps / tick <span id="stepsValue">1</span>
+            <input id="stepsPerTick" type="range" min="1" max="32" step="1" value="1" />
+          </label>
+          <label>
+            Ticks / sec <span id="fpsValue">12</span>
+            <input id="fps" type="range" min="1" max="60" step="1" value="12" />
+          </label>
+          <div class="button-row">
+            <button id="singleStep">Step</button>
+            <button id="playPause">Play</button>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="info">Step <span id="stepCount">0</span></div>
+        </section>
+
+        <section class="panel">
+          <h2>View</h2>
+          <label>
+            Scale <span id="scaleValue">6</span>x
+            <input id="scale" type="range" min="1" max="16" step="1" value="6" />
+          </label>
+          <label class="checkbox">
+            <input id="nearest" type="checkbox" checked />
+            Nearest-neighbor scaling
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>State</h2>
+          <label>
+            Channel <span id="channelValue">0</span>
+            <input id="channel" type="range" min="0" max="15" step="1" value="0" />
+          </label>
+          <button id="refreshChannel">Refresh Channel</button>
+          <div id="channelInfo" class="info"></div>
+        </section>
+
+        <div id="error" class="error"></div>
+      </aside>
+
+      <section class="stage">
+        <figure>
+          <figcaption>Clean</figcaption>
+          <canvas id="cleanCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Seed / Click to Erase</figcaption>
+          <canvas id="seedCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>NCA Output</figcaption>
+          <canvas id="outputCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>State Channel</figcaption>
+          <canvas id="channelCanvas"></canvas>
+        </figure>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
